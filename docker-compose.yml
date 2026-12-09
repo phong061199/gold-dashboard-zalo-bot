@@ -1,0 +1,29 @@
+services:
+  gold-dashboard:
+    build: ./backend
+    container_name: gold-dashboard
+    restart: unless-stopped
+    ports:
+      - "1284:1284"
+    environment:
+      - PORT=1284
+      - NODE_ENV=development
+      - SCRAPE_CRON=*/15 * * * *
+    volumes:
+      # Live-mount: Tự động cập nhật code & giao diện ngay lập tức khi bạn sửa bất kỳ file nào
+      - ./backend:/app
+      # Giữ nguyên node_modules của Alpine Linux trong container
+      - /app/node_modules
+      # Lưu trữ file dữ liệu lịch sử giá
+      - ./backend/data:/app/data
+    command: ["node", "--watch", "server.js"]
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: gold_cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CF_TUNNEL_TOKEN}
+    depends_on:
+      - gold-dashboard

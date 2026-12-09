@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thị Trường Vàng · Bento Pro Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/lightweight-charts.standalone.production.js"></script>
+<style>
+  :root {
+    /* Apple Stocks / Bento Light Pro Palette */
+    --bg-canvas: #f5f5f7;
+    --card-bg: #ffffff;
+    --card-subtle: #f9fafb;
+    --border: rgba(15, 23, 42, 0.08);
+    --border-light: rgba(15, 23, 42, 0.05);
+    --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --shadow-hover: 0 6px 20px rgba(15, 23, 42, 0.06);
+
+    --text-primary: #1d1d1f;
+    --text-secondary: #4b5563;
+    --text-muted: #6e6e73;
+
+    --buy-color: #dc2626;
+    --sell-color: #059669;
+    --gold-accent: #d97706;
+
+    --radius-card: 14px;
+    --radius-sm: 8px;
+    --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  body {
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+  /* HEADER BENTO GỌN GÀNG */
+  .topbar {
+    padding: 8px 16px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1px solid #fcd34d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #92400e;
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .brand-text p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--sell-color);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sell-color);
+    box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+  }
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: all 0.15s ease;
+  }
+  .btn-pill:hover {
+    background: #f3f4f6;
+  }
+
+  /* KHUNG BENTO CHÍNH 100VH */
+  .bento-shell {
+    flex: 1;
+    min-height: 0;
+    padding: 4px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bento-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* HÀNG 1: 4 THẺ KPI TÓM TẮT NHANH (APPLE STOCKS STRIP) */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 12px;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .kpi-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+    border-color: rgba(15, 23, 42, 0.14);
+  }
+  .kpi-card.active {
+    border-color: #10b981;
+    background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+  }
+  .kpi-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .kpi-title-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kpi-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .kpi-price {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .kpi-meta {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .kpi-meta.up { color: var(--sell-color); }
+  .kpi-meta.down { color: var(--buy-color); }
+
+  /* HÀNG 2: TRA CỨU TRONG NƯỚC & VÀNG THẾ GIỚI */
+  .middle-grid {
+    flex: 0 0 36%;
+    min-height: 185px;
+    max-height: 310px;
+    display: grid;
+    grid-template-columns: 1fr 315px;
+    gap: 8px;
+  }
+  @media (max-width: 1024px) {
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .middle-grid { grid-template-columns: 1fr; flex: 0 0 auto; max-height: none; }
+  }
+
+  /* CARD HEADER & PILL FILTER TABS */
+  .card-head {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+
+  .filter-toolbar {
+    padding: 6px 12px;
+    background: var(--card-subtle);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .pill-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .brand-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .brand-tab:hover {
+    background: #eef0f3;
+    color: var(--text-primary);
+  }
+  .brand-tab.active {
+    background: #1d1d1f;
+    color: #ffffff;
+  }
+
+  .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .search-pill {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 11.5px;
+    color: var(--text-primary);
+    outline: none;
+    width: 175px;
+    font-family: inherit;
+  }
+  .search-pill:focus {
+    border-color: #9ca3af;
+  }
+  .segmented {
+    display: inline-flex;
+    background: #ebedf0;
+    padding: 2px;
+    border-radius: 999px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg-btn.active {
+    background: #ffffff;
+    color: var(--text-primary);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  /* BẢNG TRA CỨU BÊN TRONG CARD */
+  .table-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.data-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fafafa;
+    padding: 6px 12px;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-light);
+    text-align: left;
+  }
+  table.data-table td {
+    padding: 5.5px 12px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+  }
+  table.data-table tr:hover td {
+    background: #f9fafb;
+  }
+
+  /* TAG THƯƠNG HIỆU - TONE MÀU PASTEL NHẸ NHÀNG */
+  .brand-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    padding: 1.5px 7px;
+    border-radius: 999px;
+    margin-right: 6px;
+    letter-spacing: 0.02em;
+  }
+  .brand-badge.brand-sjc { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+  .brand-badge.brand-pnj { background: #e0f2fe; border: 1px solid #bae6fd; color: #075985; }
+  .brand-badge.brand-mihong { background: #ffe4e6; border: 1px solid #fecdd3; color: #9f1239; }
+  .brand-badge.brand-ngocdu { background: #dcfce7; border: 1px solid #bbf7d0; color: #166534; }
+  .brand-badge.brand-doji { background: #f3e8ff; border: 1px solid #e9d5ff; color: #6b21a8; }
+  .brand-badge.brand-btmc { background: #ffedd5; border: 1px solid #fed7aa; color: #9a3412; }
+
+  .item-title { font-weight: 600; color: var(--text-primary); }
+  .cell-price {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 12.5px;
+    text-align: right;
+  }
+  .cell-price.buy { color: var(--buy-color); }
+  .cell-price.sell { color: var(--sell-color); }
+  .cell-price.spread { color: var(--text-muted); font-size: 11.5px; font-weight: 500; }
+
+  /* CARD VÀNG QUỐC TẾ (BÊN PHẢI) */
+  .world-body {
+    padding: 10px 12px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .world-hero {
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .world-price-big {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .world-delta-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .world-delta-pill.up { background: #dcfce7; color: #166534; }
+  .world-delta-pill.down { background: #fee2e2; color: #991b1b; }
+
+  .world-rows {
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: #fafafa;
+    overflow: hidden;
+  }
+  .world-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5.5px 10px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 11.5px;
+  }
+  .world-row:last-child { border-bottom: none; }
+  .world-lbl { color: var(--text-muted); }
+  .world-val {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* HÀNG 3: BENTO BIỂU ĐỒ TRADINGVIEW */
+  .chart-bento {
+    flex: 1;
+    min-height: 0;
+  }
+  .chart-top-bar {
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-shrink: 0;
+    background: #ffffff;
+  }
+  .chart-controls-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .subject-select {
+    background: var(--card-subtle);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    outline: none;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .tf-segmented {
+    display: inline-flex;
+    background: #ebedf0;
+    padding: 2px;
+    border-radius: 999px;
+  }
+  .tf-button {
+    border: none;
+    background: transparent;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+  }
+  .tf-button.active {
+    background: #ffffff;
+    color: var(--text-primary);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .financial-stat-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card-subtle);
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 11.5px;
+  }
+  .stat-pill { display: inline-flex; align-items: center; gap: 4px; }
+  .stat-lbl {
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .stat-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .stat-val.up { color: var(--sell-color); }
+  .stat-val.down { color: var(--buy-color); }
+
+  .chart-canvas-wrap {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    padding: 4px 8px 0;
+  }
+  #tvChartContainer {
+    width: 100%;
+    height: 100%;
+  }
+  /* Floating Legend đọc giá trị trực tiếp khi rê chuột trên TradingView chart */
+  .tv-floating-legend {
+    position: absolute;
+    top: 8px;
+    left: 14px;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(4px);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    pointer-events: none;
+  }
+  .tv-leg-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+  }
+
+  /* THANH ĐÁY: NÚT AI DỰ ĐOÁN BÊN DƯỚI BÊN TRÁI */
+  .chart-bottom-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 14px;
+    background: #fafafa;
+    border-top: 1px solid var(--border-light);
+    flex-shrink: 0;
+  }
+  .btn-ai-predict {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid rgba(5, 150, 105, 0.3);
+    color: #065f46;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(5, 150, 105, 0.08);
+    transition: all 0.16s ease;
+  }
+  .btn-ai-predict:hover {
+    background: #ecfdf5;
+    border-color: #10b981;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.16);
+  }
+  .btn-ai-predict .ai-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #059669;
+    box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+  }
+  .chart-bottom-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  /* MODAL AI DỰ ĐOÁN GIÁ VÀNG NGÀY MAI */
+  .ai-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.42);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .ai-modal-backdrop.open { display: flex; }
+  .ai-modal {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 880px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+  }
+  .ai-modal-header {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #ffffff;
+  }
+  .ai-modal-title-wrap { display: flex; align-items: center; gap: 8px; }
+  .ai-badge-pill {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .ai-modal-body {
+    padding: 14px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ai-verdict-box {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .ai-verdict-box.up { background: #f0fdf4; border-color: #bbf7d0; }
+  .ai-verdict-box.down { background: #fef2f2; border-color: #fecaca; }
+  .ai-verdict-box.sideways { background: #f9fafb; border-color: #e5e7eb; }
+  @media (max-width: 720px) {
+    .ai-verdict-box { grid-template-columns: 1fr; }
+    .ai-cols { grid-template-columns: 1fr !important; }
+  }
+  .ai-dir-label { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; margin: 2px 0; }
+  .ai-dir-label.up { color: #059669; }
+  .ai-dir-label.down { color: #dc2626; }
+  .ai-dir-label.sideways { color: #374151; }
+  .ai-target-numbers { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+  .ai-target-main { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--text-primary); }
+  .ai-narrative-box {
+    background: #fafafa;
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+  .ai-cols { display: grid; grid-template-columns: 1fr 1.15fr; gap: 12px; }
+  .ai-panel {
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .ai-panel-head {
+    padding: 8px 12px;
+    background: #fafafa;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .ai-panel-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+  .ai-metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ai-metric-item { background: #fafafa; border: 1px solid var(--border-light); border-radius: 8px; padding: 5px 8px; }
+  .ai-metric-lbl { font-size: 10.5px; color: var(--text-muted); }
+  .ai-metric-val { font-family: var(--font-mono); font-weight: 600; font-size: 11.5px; color: var(--text-primary); margin-top: 1px; }
+  .ai-signals-list { margin: 0; padding-left: 16px; color: var(--text-secondary); font-size: 11.5px; display: flex; flex-direction: column; gap: 3px; }
+  .ai-news-list { display: flex; flex-direction: column; gap: 6px; max-height: 230px; overflow-y: auto; }
+  .ai-news-item { border: 1px solid var(--border-light); border-radius: 8px; padding: 6px 9px; background: #ffffff; display: flex; flex-direction: column; gap: 3px; }
+  .ai-news-item a { color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 11.5px; line-height: 1.35; }
+  .ai-news-item a:hover { text-decoration: underline; color: #059669; }
+  .ai-news-meta { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; color: var(--text-muted); }
+  .sent-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 999px; }
+  .sent-tag.bullish { background: #dcfce7; color: #166534; }
+  .sent-tag.bearish { background: #fee2e2; color: #991b1b; }
+  .sent-tag.neutral { background: #f3f4f6; color: #4b5563; }
+  .btn-close-modal {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text-secondary);
+    border-radius: 999px;
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .btn-close-modal:hover { background: #f3f4f6; color: var(--text-primary); }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-mark" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h12l4 6-10 13L2 9z"/>
+        <path d="M11 3 8 9l4 13 4-13-3-6"/>
+        <path d="M2 9h20"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <h1>Thị Trường Vàng Việt Nam &amp; Quốc Tế</h1>
+      <p>SJC · PNJ · Mi Hồng · Ngọc Của Nhà Bè · DOJI · BTMC · XAU/USD</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <div class="live-pill">
+      <span class="live-dot"></span>
+      <span id="currentDateStr">--/--/----</span>
+      <span>· LIVE</span>
+    </div>
+    <button class="btn-pill" id="refreshBtn" title="Làm mới dữ liệu giá">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+      </svg>
+      <span>Làm mới</span>
+    </button>
+  </div>
+</header>
+
+<main class="bento-shell">
+
+  <!-- HÀNG 1: 4 THẺ KPI TÓM TẮT NHANH -->
+  <section class="kpi-strip" aria-label="Tổng quan giá vàng nhanh">
+    <div class="kpi-card active" data-chart="sjc" id="kpi-sjc" title="Bấm để xem biểu đồ SJC">
+      <div class="kpi-left">
+        <div class="kpi-title-row">
+          <span class="brand-badge brand-sjc" style="margin-right:0;">SJC</span>
+          <strong style="font-size:12px;">Vàng Miếng 1L</strong>
+        </div>
+        <span class="kpi-sub" id="kpiSjcSub">Mua: —</span>
+      </div>
+      <div class="kpi-right">
+        <div class="kpi-price" id="kpiSjcSell">—</div>
+        <div class="kpi-meta" id="kpiSjcDelta">tr/lượng</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" data-chart="pnj" id="kpi-pnj" title="Bấm để xem biểu đồ PNJ">
+      <div class="kpi-left">
+        <div class="kpi-title-row">
+          <span class="brand-badge brand-pnj" style="margin-right:0;">PNJ</span>
+          <strong style="font-size:12px;">Nhẫn Trơn 999.9</strong>
+        </div>
+        <span class="kpi-sub" id="kpiPnjSub">Mua: —</span>
+      </div>
+      <div class="kpi-right">
+        <div class="kpi-price" id="kpiPnjSell">—</div>
+        <div class="kpi-meta" id="kpiPnjDelta">tr/lượng</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" data-chart="mihong" id="kpi-mihong" title="Bấm để xem biểu đồ Mi Hồng">
+      <div class="kpi-left">
+        <div class="kpi-title-row">
+          <span class="brand-badge brand-mihong" style="margin-right:0;">MI HỒNG</span>
+          <strong style="font-size:12px;">Vàng 999</strong>
+        </div>
+        <span class="kpi-sub" id="kpiMihongSub">Mua: —</span>
+      </div>
+      <div class="kpi-right">
+        <div class="kpi-price" id="kpiMihongSell">—</div>
+        <div class="kpi-meta" id="kpiMihongDelta">tr/lượng</div>
+      </div>
+    </div>
+
+    <div class="kpi-card" data-chart="world" id="kpi-world" title="Bấm để xem biểu đồ XAU/USD">
+      <div class="kpi-left">
+        <div class="kpi-title-row">
+          <span class="brand-badge" style="margin-right:0;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;">XAU/USD</span>
+          <strong style="font-size:12px;">Thế Giới Spot</strong>
+        </div>
+        <span class="kpi-sub" id="kpiWorldSub">Quy đổi: —</span>
+      </div>
+      <div class="kpi-right">
+        <div class="kpi-price" id="kpiWorldPrice">—</div>
+        <div class="kpi-meta" id="kpiWorldDelta">USD/oz</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HÀNG 2: TRA CỨU TRONG NƯỚC & VÀNG QUỐC TẾ -->
+  <section class="middle-grid">
+
+    <!-- BENTO CARD TRÁI: TRA CỨU TRONG NƯỚC -->
+    <div class="bento-card">
+      <div class="filter-toolbar">
+        <div class="pill-tabs" id="brandTabs">
+          <button class="brand-tab active" data-brand="all">Tất cả</button>
+          <button class="brand-tab" data-brand="sjc">SJC</button>
+          <button class="brand-tab" data-brand="pnj">PNJ</button>
+          <button class="brand-tab" data-brand="mihong">Mi Hồng</button>
+          <button class="brand-tab" data-brand="ngocdu">Ngọc Của</button>
+          <button class="brand-tab" data-brand="doji">DOJI</button>
+          <button class="brand-tab" data-brand="btmc">BTMC</button>
+        </div>
+
+        <div class="toolbar-right">
+          <input type="text" class="search-pill" id="searchInput" placeholder="Tìm loại vàng (nhẫn, 610...)">
+          <div class="segmented" id="unitToggle">
+            <button class="seg-btn active" data-unit="luong">Lượng</button>
+            <button class="seg-btn" data-unit="chi">Chỉ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 32px;">#</th>
+              <th>Thương hiệu &amp; Loại vàng</th>
+              <th style="text-align: right; width: 120px;" id="thBuy">Mua vào</th>
+              <th style="text-align: right; width: 120px;" id="thSell">Bán ra</th>
+              <th style="text-align: right; width: 96px;">Chênh lệch</th>
+            </tr>
+          </thead>
+          <tbody id="goldTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BENTO CARD PHẢI: VÀNG QUỐC TẾ & QUY ĐỔI -->
+    <div class="bento-card">
+      <div class="card-head">
+        <h2 class="card-title">Vàng Quốc Tế (XAU/USD)</h2>
+        <span style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);" id="worldUpdatedTime">--:--</span>
+      </div>
+      <div class="world-body">
+        <div class="world-hero">
+          <div>
+            <div style="font-size:10.5px;font-weight:700;color:#92400e;letter-spacing:0.04em;">SPOT GOLD · OUNCE</div>
+            <div class="world-price-big" id="worldPriceDisplay">—</div>
+          </div>
+          <span class="world-delta-pill" id="worldChangeDisplay">Đang tải...</span>
+        </div>
+
+        <div class="world-rows">
+          <div class="world-row">
+            <span class="world-lbl">Quy đổi ước tính:</span>
+            <span class="world-val" id="worldConvertedLuong">—</span>
+          </div>
+          <div class="world-row">
+            <span class="world-lbl">Chênh lệch SJC – TG:</span>
+            <span class="world-val" id="worldSjcSpread">—</span>
+          </div>
+          <div class="world-row">
+            <span class="world-lbl">Tỷ giá tham chiếu:</span>
+            <span class="world-val">~25,400 VND/USD</span>
+          </div>
+          <div class="world-row">
+            <span class="world-lbl">Tương quan 30 ngày:</span>
+            <span class="world-val" id="worldNgocDuHint">Theo dõi trực tiếp</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- HÀNG 3: BENTO BIỂU ĐỒ TÀI CHÍNH TRADINGVIEW LIGHTWEIGHT CHARTS -->
+  <section class="bento-card chart-bento">
+    <div class="chart-top-bar">
+      <div class="chart-controls-left">
+        <select class="subject-select" id="chartSubjectSelect">
+          <option value="sjc">Vàng SJC (1L, 10L, 1KG)</option>
+          <option value="pnj">Vàng Nhẫn Trơn PNJ 999.9</option>
+          <option value="mihong">Vàng Mi Hồng 999</option>
+          <option value="ngocdu">Vàng Nhẫn Ngọc Của 9999</option>
+          <option value="gold610">Vàng Tây 610 (14K / 14.6K)</option>
+          <option value="doji">Vàng DOJI TP.HCM</option>
+          <option value="btmc">Vàng Bảo Tín Minh Châu</option>
+          <option value="sj9999">Nhẫn Trơn SJC 99.99%</option>
+          <option value="world">Giá Vàng Quốc Tế (XAU/USD)</option>
+          <option value="all">So sánh giá Bán ra các thương hiệu</option>
+        </select>
+
+        <div class="tf-segmented">
+          <button class="tf-button" data-days="1">1D</button>
+          <button class="tf-button" data-days="7">1W</button>
+          <button class="tf-button active" data-days="30">1M</button>
+          <button class="tf-button" data-days="90">3M</button>
+        </div>
+      </div>
+
+      <div class="financial-stat-strip" id="chartFinancialStats">
+        <div class="stat-pill">
+          <span class="stat-lbl">Mới nhất:</span>
+          <span class="stat-val" id="statLatestPrice">—</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-lbl">Biến động:</span>
+          <span class="stat-val" id="statChangePrice">—</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-lbl">Cao:</span>
+          <span class="stat-val" id="statHighPrice">—</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-lbl">Thấp:</span>
+          <span class="stat-val" id="statLowPrice">—</span>
+        </div>
+        <div class="stat-pill" id="statSpreadWrap">
+          <span class="stat-lbl">Chênh lệch:</span>
+          <span class="stat-val" id="statSpreadPrice">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-canvas-wrap">
+      <div class="tv-floating-legend" id="tvFloatingLegend">Đang tải biểu đồ...</div>
+      <div id="tvChartContainer"></div>
+    </div>
+
+    <!-- THANH ĐÁY: NÚT NHỎ AI DỰ ĐOÁN BÊN DƯỚI BÊN TRÁI -->
+    <div class="chart-bottom-bar">
+      <button class="btn-ai-predict" id="aiPredictBtn" title="AI đọc biểu đồ kỹ thuật + quét tin tức báo chí dự đoán giá vàng ngày mai">
+        <span class="ai-dot"></span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2L12 3z"/>
+          <path d="M5 19l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/>
+        </svg>
+        <span>AI Dự đoán ngày mai</span>
+      </button>
+      <span class="chart-bottom-note">Cuộn chuột để Zoom · Kéo để xem lịch sử · Biểu đồ TradingView</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL AI DỰ ĐOÁN GIÁ VÀNG NGÀY MAI -->
+<div class="ai-modal-backdrop" id="aiForecastModal" aria-hidden="true">
+  <div class="ai-modal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="ai-modal-header">
+      <div class="ai-modal-title-wrap">
+        <span class="ai-badge-pill">AI FORECAST</span>
+        <h3 id="aiModalTitle" style="margin:0;font-size:14.5px;font-weight:700;">Dự Đoán Giá Vàng Ngày Mai</h3>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <select class="subject-select" id="aiSubjectSelect">
+          <option value="sjc">Vàng SJC (1L, 10L)</option>
+          <option value="pnj">Vàng Nhẫn PNJ 999.9</option>
+          <option value="mihong">Vàng Mi Hồng 999</option>
+          <option value="ngocdu">Ngọc Của Nhà Bè 9999</option>
+          <option value="doji">Vàng DOJI TP.HCM</option>
+          <option value="btmc">Bảo Tín Minh Châu</option>
+          <option value="sj9999">Nhẫn SJC 99.99%</option>
+          <option value="gold610">Vàng Tây 610</option>
+          <option value="world">Vàng Thế Giới (XAU/USD)</option>
+        </select>
+        <button class="btn-pill" id="aiRefreshBtn" title="Quét báo chí &amp; tính toán lại">
+          <span>Phân tích lại</span>
+        </button>
+        <button class="btn-close-modal" id="aiCloseBtn" title="Đóng">&times;</button>
+      </div>
+    </div>
+
+    <div class="ai-modal-body" id="aiModalBody">
+      <div style="text-align:center;padding:32px 16px;color:var(--text-muted);">
+        Đang đọc biểu đồ kỹ thuật và tổng hợp tin tức báo chí...
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BRAND_NAMES = {
+  sjc: 'SJC',
+  pnj: 'PNJ',
+  mihong: 'Mi Hồng',
+  ngocdu: 'Ngọc Của',
+  doji: 'DOJI',
+  btmc: 'BTMC',
+  sj9999: 'Nhẫn SJC',
+  gold610: 'Vàng 610',
+};
+
+const BRAND_COLORS = {
+  sjc: '#d97706',
+  pnj: '#0284c7',
+  mihong: '#e11d48',
+  ngocdu: '#059669',
+  doji: '#9333ea',
+  btmc: '#ea580c',
+  sj9999: '#0891b2',
+  gold610: '#f59e0b',
+};
+
+const appState = {
+  currentData: null,
+  historyData: [],
+  selectedDays: 30,
+  chartSubject: 'sjc',
+  brandFilter: 'all',
+  searchQuery: '',
+  unit: 'luong', // 'luong' | 'chi'
+};
+
+let tvChart = null;
+let activeSeriesList = []; // [{ key, label, color, series, dataMap }]
+
+function formatPrice(vnd, unit = appState.unit) {
+  if (!vnd || vnd <= 0) return '—';
+  if (unit === 'chi') {
+    return (vnd / 10 / 1_000_000).toLocaleString('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  }
+  return (vnd / 1_000_000).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+async function loadCurrent() {
+  const r = await fetch('/api/current');
+  return r.json();
+}
+async function loadHistory(days) {
+  const r = await fetch(`/api/history?days=${days}`);
+  return r.json();
+}
+
+// RENDER 4 THẺ KPI TÓM TẮT NHANH TRÊN CÙNG
+function renderKpiStrip() {
+  const cur = appState.currentData || {};
+  const src = cur.sources || {};
+  const hist = appState.historyData || [];
+  const unitDiv = appState.unit === 'chi' ? 10_000_000 : 1_000_000;
+  const unitTxt = appState.unit === 'chi' ? 'tr/chỉ' : 'tr/lượng';
+  const dec = appState.unit === 'chi' ? 3 : 2;
+
+  const setBrandKpi = (key, sellElId, subElId, deltaElId) => {
+    const s = src[key];
+    const sellEl = document.getElementById(sellElId);
+    const subEl = document.getElementById(subElId);
+    const deltaEl = document.getElementById(deltaElId);
+    if (!s || !s.sell) {
+      sellEl.textContent = '—';
+      subEl.textContent = 'Mua: —';
+      deltaEl.textContent = unitTxt;
+      return;
+    }
+    sellEl.textContent = (s.sell / unitDiv).toFixed(dec);
+    subEl.textContent = s.buy ? `Mua: ${(s.buy / unitDiv).toFixed(dec)} ${unitTxt}` : `Bán ${unitTxt}`;
+
+    const prevPts = hist.map(h => h.sources?.[key]?.sell).filter(Boolean);
+    if (prevPts.length >= 2) {
+      const prev = prevPts[Math.max(0, prevPts.length - 2)];
+      const d = (s.sell - prev) / unitDiv;
+      const pct = ((s.sell - prev) / prev) * 100;
+      const sign = d >= 0 ? '+' : '';
+      deltaEl.className = 'kpi-meta ' + (d > 0 ? 'up' : d < 0 ? 'down' : '');
+      deltaEl.textContent = d === 0 ? unitTxt : `${sign}${d.toFixed(dec)} (${sign}${pct.toFixed(2)}%)`;
+    } else {
+      deltaEl.className = 'kpi-meta';
+      deltaEl.textContent = unitTxt;
+    }
+  };
+
+  setBrandKpi('sjc', 'kpiSjcSell', 'kpiSjcSub', 'kpiSjcDelta');
+  setBrandKpi('pnj', 'kpiPnjSell', 'kpiPnjSub', 'kpiPnjDelta');
+  setBrandKpi('mihong', 'kpiMihongSell', 'kpiMihongSub', 'kpiMihongDelta');
+
+  const w = cur.world;
+  const wPriceEl = document.getElementById('kpiWorldPrice');
+  const wSubEl = document.getElementById('kpiWorldSub');
+  const wDeltaEl = document.getElementById('kpiWorldDelta');
+  if (w && w.price) {
+    wPriceEl.textContent = `$${w.price.toLocaleString('en-US', { maximumFractionDigits: 1 })}`;
+    const estLuong = (w.price * 25400 * 1.20565) / 1_000_000;
+    wSubEl.textContent = `Quy đổi: ~${estLuong.toFixed(2)} tr/lượng`;
+    const wHist = hist.map(h => h.world?.price).filter(Boolean);
+    if (wHist.length >= 2) {
+      const prev = wHist[wHist.length - 2];
+      const d = w.price - prev;
+      const pct = (d / prev) * 100;
+      const sign = d >= 0 ? '+' : '';
+      wDeltaEl.className = 'kpi-meta ' + (d >= 0 ? 'up' : 'down');
+      wDeltaEl.textContent = `${sign}${d.toFixed(1)} (${sign}${pct.toFixed(2)}%)`;
+    }
+  }
+
+  document.querySelectorAll('.kpi-card').forEach(card => {
+    card.classList.toggle('active', card.dataset.chart === appState.chartSubject);
+  });
+}
+
+// RENDER BẢNG TRA CỨU TRONG NƯỚC
+function renderDomesticTable() {
+  const tbody = document.getElementById('goldTableBody');
+  tbody.innerHTML = '';
+  if (!appState.currentData) return;
+
+  const sources = appState.currentData.sources || {};
+  let items = [];
+
+  for (const [bKey, bVal] of Object.entries(sources)) {
+    if (!bVal || !bVal.items) continue;
+    if (appState.brandFilter !== 'all' && appState.brandFilter !== bKey) continue;
+    bVal.items.forEach(it => items.push({ ...it, brandKey: bKey }));
+  }
+
+  const query = appState.searchQuery.toLowerCase().trim();
+  if (query) {
+    items = items.filter(it =>
+      it.name.toLowerCase().includes(query) ||
+      (it.categoryName && it.categoryName.toLowerCase().includes(query)) ||
+      (BRAND_NAMES[it.brandKey] || '').toLowerCase().includes(query)
+    );
+  }
+
+  const unitLabel = appState.unit === 'chi' ? 'Tr.đ/Chỉ' : 'Tr.đ/Lượng';
+  document.getElementById('thBuy').textContent = `Mua (${unitLabel})`;
+  document.getElementById('thSell').textContent = `Bán (${unitLabel})`;
+
+  if (!items.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--text-muted);">Không tìm thấy loại vàng phù hợp</td></tr>`;
+    return;
+  }
+
+  items.forEach((it, idx) => {
+    const tr = document.createElement('tr');
+    const spreadStr = it.spread ? formatPrice(it.spread) : '—';
+    tr.innerHTML = `
+      <td style="color:var(--text-muted);font-size:11px;">${idx + 1}</td>
+      <td>
+        <span class="brand-badge brand-${it.brandKey}">${BRAND_NAMES[it.brandKey] || it.brandKey}</span>
+        <span class="item-title">${it.name}</span>
+      </td>
+      <td class="cell-price buy">${formatPrice(it.buy)}</td>
+      <td class="cell-price sell">${formatPrice(it.sell)}</td>
+      <td class="cell-price spread">${spreadStr}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// RENDER CARD VÀNG THẾ GIỚI BÊN PHẢI
+function renderWorldSection(world, history) {
+  const pEl = document.getElementById('worldPriceDisplay');
+  const cEl = document.getElementById('worldChangeDisplay');
+  const convEl = document.getElementById('worldConvertedLuong');
+  const spreadEl = document.getElementById('worldSjcSpread');
+  const timeEl = document.getElementById('worldUpdatedTime');
+
+  if (world && world.price) {
+    pEl.textContent = `$${world.price.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+    const estLuong = (world.price * 25400 * 1.20565) / 1_000_000;
+    convEl.textContent = `~${estLuong.toFixed(2)} tr/lượng`;
+
+    const sjcSell = appState.currentData?.sources?.sjc?.sell;
+    if (sjcSell) {
+      const diffM = sjcSell / 1_000_000 - estLuong;
+      spreadEl.textContent = `${diffM >= 0 ? '+' : ''}${diffM.toFixed(2)} tr/lượng`;
+    } else {
+      spreadEl.textContent = '—';
+    }
+
+    if (world.updatedAt) {
+      const d = new Date(world.updatedAt);
+      timeEl.textContent = `Cập nhật ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+  } else {
+    pEl.textContent = '—';
+    convEl.textContent = '—';
+  }
+
+  const worldHist = (history || []).map(h => h.world?.price).filter(p => p != null && p > 0);
+  if (worldHist.length >= 2) {
+    const last = worldHist[worldHist.length - 1];
+    const prev = worldHist[worldHist.length - 2];
+    const delta = last - prev;
+    const pct = (delta / prev) * 100;
+    const isUp = delta >= 0;
+    cEl.className = 'world-delta-pill ' + (isUp ? 'up' : 'down');
+    cEl.textContent = `${isUp ? '+' : ''}${delta.toFixed(1)} (${isUp ? '+' : ''}${pct.toFixed(2)}%)`;
+  } else {
+    cEl.className = 'world-delta-pill';
+    cEl.textContent = 'Giao ngay';
+  }
+}
+
+// KHỞI TẠO & RENDER BIỂU ĐỒ TRADINGVIEW LIGHTWEIGHT CHARTS
+function formatVnDateTime(unixSec, withTime = true) {
+  const d = new Date(unixSec * 1000);
+  const opts = {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    day: '2-digit',
+    month: '2-digit',
+  };
+  if (withTime) {
+    opts.hour = '2-digit';
+    opts.minute = '2-digit';
+    opts.hour12 = false;
+  }
+  return new Intl.DateTimeFormat('vi-VN', opts).format(d);
+}
+
+function ensureTvChart() {
+  const container = document.getElementById('tvChartContainer');
+  if (!container || typeof LightweightCharts === 'undefined') return null;
+  if (tvChart) return tvChart;
+
+  tvChart = LightweightCharts.createChart(container, {
+    width: container.clientWidth,
+    height: container.clientHeight,
+    layout: {
+      background: { type: 'solid', color: '#ffffff' },
+      textColor: '#4b5563',
+      fontFamily: "'JetBrains Mono', monospace",
+      fontSize: 11,
+    },
+    grid: {
+      vertLines: { color: '#f3f4f6', style: 1 },
+      horzLines: { color: '#f3f4f6', style: 1 },
+    },
+    crosshair: {
+      mode: LightweightCharts.CrosshairMode.Normal,
+      vertLine: { color: '#9ca3af', width: 1, style: 3, labelBackgroundColor: '#1d1d1f' },
+      horzLine: { color: '#9ca3af', width: 1, style: 3, labelBackgroundColor: '#1d1d1f' },
+    },
+    rightPriceScale: {
+      borderColor: '#e5e7eb',
+      scaleMargins: { top: 0.14, bottom: 0.1 },
+    },
+    timeScale: {
+      borderColor: '#e5e7eb',
+      timeVisible: true,
+      secondsVisible: false,
+      tickMarkFormatter: (time, tickMarkType) => {
+        const isIntraday = appState.selectedDays <= 7;
+        return formatVnDateTime(time, isIntraday && tickMarkType >= 3);
+      },
+    },
+    localization: {
+      locale: 'vi-VN',
+      timeFormatter: (time) => formatVnDateTime(time, true),
+    },
+  });
+
+  // Cập nhật Floating Legend khi rê chuột trên biểu đồ TradingView
+  tvChart.subscribeCrosshairMove((param) => {
+    updateFloatingLegend(param);
+  });
+
+  const ro = new ResizeObserver(() => {
+    if (tvChart && container.clientWidth > 0 && container.clientHeight > 0) {
+      tvChart.applyOptions({ width: container.clientWidth, height: container.clientHeight });
+    }
+  });
+  ro.observe(container);
+
+  return tvChart;
+}
+
+function updateFloatingLegend(param) {
+  const legEl = document.getElementById('tvFloatingLegend');
+  if (!legEl || !activeSeriesList.length) return;
+
+  const isWorld = appState.chartSubject === 'world';
+  const unitTxt = isWorld ? '$' : (appState.unit === 'chi' ? 'tr/chỉ' : 'tr/lượng');
+  const dec = isWorld ? 1 : (appState.unit === 'chi' ? 3 : 2);
+
+  let timeText = 'Mới nhất';
+  const parts = [];
+
+  for (const item of activeSeriesList) {
+    let val = null;
+    if (param && param.time && param.seriesData) {
+      const point = param.seriesData.get(item.series);
+      if (point && typeof point.value === 'number') {
+        val = point.value;
+        timeText = formatVnDateTime(param.time, appState.selectedDays <= 7);
+      }
+    }
+    if (val === null && item.latestVal != null) {
+      val = item.latestVal;
+    }
+    if (val !== null) {
+      parts.push(
+        `<span><span class="tv-leg-dot" style="background:${item.color};"></span>${item.label}: <strong>${val.toFixed(dec)}</strong> ${unitTxt}</span>`
+      );
+    }
+  }
+
+  legEl.innerHTML = `<span style="color:var(--text-muted);">${timeText}</span>` + parts.join('');
+}
+
+// Chuyển dữ liệu history thành mảng { time: unixSec, value } tăng dần không trùng timestamp
+function buildSeriesData(history, extractor) {
+  const raw = [];
+  for (const h of history) {
+    const val = extractor(h);
+    if (val == null || !Number.isFinite(val) || val <= 0) continue;
+    const t = Math.floor(h.timestamp / 1000);
+    raw.push({ time: t, value: val });
+  }
+  raw.sort((a, b) => a.time - b.time);
+
+  // Khử trùng timestamp để TradingView Lightweight Charts luôn nhận thứ tự tăng chặt
+  const dedup = [];
+  for (const pt of raw) {
+    if (dedup.length && dedup[dedup.length - 1].time === pt.time) {
+      dedup[dedup.length - 1] = pt;
+    } else {
+      dedup.push(pt);
+    }
+  }
+  return dedup;
+}
+
+function renderTrendChart() {
+  const chart = ensureTvChart();
+  if (!chart) return;
+  const history = appState.historyData || [];
+  if (!history.length) return;
+
+  // Xóa các series cũ trước khi vẽ series mới
+  for (const item of activeSeriesList) {
+    try { chart.removeSeries(item.series); } catch (_) {}
+  }
+  activeSeriesList = [];
+
+  const subject = appState.chartSubject;
+  const unitMul = appState.unit === 'chi' ? 10_000_000 : 1_000_000;
+  const unitLabel = appState.unit === 'chi' ? 'tr/chỉ' : 'tr/lượng';
+  const dec = subject === 'world' ? 1 : (appState.unit === 'chi' ? 3 : 2);
+  const spreadWrap = document.getElementById('statSpreadWrap');
+
+  let primaryPoints = [];
+  let spreadVal = null;
+
+  if (subject === 'all') {
+    if (spreadWrap) spreadWrap.style.display = 'none';
+    for (const key of ['sjc', 'pnj', 'mihong', 'ngocdu', 'doji', 'btmc']) {
+      const pts = buildSeriesData(history, h => {
+        const v = h.sources?.[key]?.sell;
+        return v ? +(v / unitMul).toFixed(dec) : null;
+      });
+      if (!pts.length) continue;
+      const lineSeries = chart.addLineSeries({
+        color: BRAND_COLORS[key],
+        lineWidth: 2,
+        priceFormat: { type: 'price', precision: dec, minMove: dec === 3 ? 0.001 : 0.01 },
+      });
+      lineSeries.setData(pts);
+      activeSeriesList.push({
+        key,
+        label: BRAND_NAMES[key],
+        color: BRAND_COLORS[key],
+        series: lineSeries,
+        latestVal: pts[pts.length - 1].value,
+      });
+      if (key === 'sjc') primaryPoints = pts;
+    }
+  } else if (subject === 'world') {
+    if (spreadWrap) spreadWrap.style.display = 'none';
+    const pts = buildSeriesData(history, h => h.world?.price ? +h.world.price.toFixed(1) : null);
+    if (pts.length) {
+      const areaSeries = chart.addAreaSeries({
+        lineColor: '#d97706',
+        topColor: 'rgba(217, 119, 6, 0.22)',
+        bottomColor: 'rgba(217, 119, 6, 0.00)',
+        lineWidth: 2,
+        priceFormat: { type: 'price', precision: 1, minMove: 0.1 },
+      });
+      areaSeries.setData(pts);
+      activeSeriesList.push({
+        key: 'world',
+        label: 'XAU/USD',
+        color: '#d97706',
+        series: areaSeries,
+        latestVal: pts[pts.length - 1].value,
+      });
+      primaryPoints = pts;
+    }
+  } else {
+    if (spreadWrap) spreadWrap.style.display = 'inline-flex';
+    const sellPts = buildSeriesData(history, h => {
+      const v = h.sources?.[subject]?.sell;
+      return v ? +(v / unitMul).toFixed(dec) : null;
+    });
+    const buyPts = buildSeriesData(history, h => {
+      const v = h.sources?.[subject]?.buy;
+      return v ? +(v / unitMul).toFixed(dec) : null;
+    });
+
+    if (sellPts.length) {
+      const sellSeries = chart.addAreaSeries({
+        lineColor: '#059669',
+        topColor: 'rgba(5, 150, 105, 0.20)',
+        bottomColor: 'rgba(5, 150, 105, 0.00)',
+        lineWidth: 2,
+        priceFormat: { type: 'price', precision: dec, minMove: dec === 3 ? 0.001 : 0.01 },
+      });
+      sellSeries.setData(sellPts);
+      activeSeriesList.push({
+        key: 'sell',
+        label: 'Bán ra',
+        color: '#059669',
+        series: sellSeries,
+        latestVal: sellPts[sellPts.length - 1].value,
+      });
+      primaryPoints = sellPts;
+    }
+
+    if (buyPts.length) {
+      const buySeries = chart.addLineSeries({
+        color: '#dc2626',
+        lineWidth: 2,
+        lineStyle: 0,
+        priceFormat: { type: 'price', precision: dec, minMove: dec === 3 ? 0.001 : 0.01 },
+      });
+      buySeries.setData(buyPts);
+      activeSeriesList.push({
+        key: 'buy',
+        label: 'Mua vào',
+        color: '#dc2626',
+        series: buySeries,
+        latestVal: buyPts[buyPts.length - 1].value,
+      });
+      if (sellPts.length) {
+        spreadVal = +(sellPts[sellPts.length - 1].value - buyPts[buyPts.length - 1].value).toFixed(dec);
+      }
+    }
+  }
+
+  chart.timeScale().fitContent();
+  updateFloatingLegend(null);
+
+  // Cập nhật thanh chỉ số Financial Stat Strip
+  const statLatestEl = document.getElementById('statLatestPrice');
+  const statChangeEl = document.getElementById('statChangePrice');
+  const statHighEl = document.getElementById('statHighPrice');
+  const statLowEl = document.getElementById('statLowPrice');
+  const statSpreadEl = document.getElementById('statSpreadPrice');
+
+  if (primaryPoints.length) {
+    const unitSuffix = subject === 'world' ? ' $' : ` ${unitLabel}`;
+    const latestVal = primaryPoints[primaryPoints.length - 1].value;
+    const firstVal = primaryPoints[0].value;
+    const highVal = Math.max(...primaryPoints.map(p => p.value));
+    const lowVal = Math.min(...primaryPoints.map(p => p.value));
+    const delta = latestVal - firstVal;
+    const pct = firstVal > 0 ? (delta / firstVal) * 100 : 0;
+    const isUp = delta >= 0;
+
+    statLatestEl.textContent = `${latestVal.toFixed(dec)}${unitSuffix}`;
+    statChangeEl.className = 'stat-val ' + (isUp ? 'up' : 'down');
+    statChangeEl.textContent = `${isUp ? '+' : ''}${delta.toFixed(dec)} (${isUp ? '+' : ''}${pct.toFixed(2)}%)`;
+    statHighEl.textContent = `${highVal.toFixed(dec)}${unitSuffix}`;
+    statLowEl.textContent = `${lowVal.toFixed(dec)}${unitSuffix}`;
+    if (statSpreadEl && spreadVal !== null) {
+      statSpreadEl.textContent = `${spreadVal.toFixed(dec)}${unitSuffix}`;
+    }
+  }
+}
+
+function renderAll() {
+  const now = new Date();
+  document.getElementById('currentDateStr').textContent =
+    now.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+  renderKpiStrip();
+  renderDomesticTable();
+  renderWorldSection(appState.currentData?.world, appState.historyData);
+  renderTrendChart();
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Pill tabs thương hiệu bảng tra cứu
+  document.querySelectorAll('#brandTabs .brand-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#brandTabs .brand-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      appState.brandFilter = btn.dataset.brand;
+      renderDomesticTable();
+    });
+  });
+
+  // Bấm vào 4 thẻ KPI trên cùng để đổi biểu đồ nhanh
+  document.querySelectorAll('.kpi-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const target = card.dataset.chart;
+      if (!target) return;
+      appState.chartSubject = target;
+      document.getElementById('chartSubjectSelect').value = target;
+      renderKpiStrip();
+      renderTrendChart();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    appState.searchQuery = e.target.value;
+    renderDomesticTable();
+  });
+
+  document.querySelectorAll('.seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      appState.unit = btn.dataset.unit;
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('.tf-button').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      document.querySelectorAll('.tf-button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      appState.selectedDays = parseInt(btn.dataset.days, 10);
+      appState.historyData = await loadHistory(appState.selectedDays);
+      renderTrendChart();
+    });
+  });
+
+  document.getElementById('chartSubjectSelect').addEventListener('change', (e) => {
+    appState.chartSubject = e.target.value;
+    renderKpiStrip();
+    renderTrendChart();
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('refreshBtn');
+    btn.style.opacity = '0.5';
+    try {
+      await fetch('/api/refresh', { method: 'POST' });
+      const [current, history] = await Promise.all([
+        loadCurrent(),
+        loadHistory(appState.selectedDays)
+      ]);
+      appState.currentData = current;
+      appState.historyData = history;
+      renderAll();
+    } finally {
+      btn.style.opacity = '1';
+    }
+  });
+
+  // Initial load
+  try {
+    const [current, history] = await Promise.all([
+      loadCurrent(),
+      loadHistory(appState.selectedDays)
+    ]);
+    appState.currentData = current;
+    appState.historyData = history;
+    renderAll();
+  } catch (err) {
+    console.error('Init error:', err);
+  }
+
+  // Tự động làm mới mỗi 60s
+  setInterval(async () => {
+    try {
+      const [current, history] = await Promise.all([
+        loadCurrent(),
+        loadHistory(appState.selectedDays)
+      ]);
+      appState.currentData = current;
+      appState.historyData = history;
+      renderAll();
+    } catch (_) {}
+  }, 60 * 1000);
+
+  // ================= AI DỰ ĐOÁN GIÁ VÀNG NGÀY MAI =================
+  const aiModal = document.getElementById('aiForecastModal');
+  const aiBody = document.getElementById('aiModalBody');
+  const aiSubjectSelect = document.getElementById('aiSubjectSelect');
+
+  function fmtTargetMoney(val, isWorld) {
+    if (val == null) return '—';
+    if (isWorld) return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '/oz';
+    if (appState.unit === 'chi') {
+      return (val / 10 / 1_000_000).toFixed(3) + ' tr/chỉ';
+    }
+    return (val / 1_000_000).toFixed(2) + ' tr/lượng';
+  }
+
+  function renderPredictionModal(data) {
+    const f = data.forecast;
+    const c = data.chartAnalysis;
+    const w = data.worldLead;
+    const n = data.newsAnalysis;
+    const isW = data.isWorld;
+    const dir = f.direction;
+    const sign = f.expectedChangePct >= 0 ? '+' : '';
+    const diffText = isW
+      ? `${sign}${f.expectedChangeVndOrUsd.toFixed(1)} USD`
+      : `${sign}${(f.expectedChangeVndOrUsd / (appState.unit === 'chi' ? 10 : 1) / 1_000_000).toFixed(2)} ${appState.unit === 'chi' ? 'tr/chỉ' : 'tr/lượng'}`;
+
+    const sentBadge = (s) => {
+      if (s === 'bullish') return '<span class="sent-tag bullish">Tích cực</span>';
+      if (s === 'bearish') return '<span class="sent-tag bearish">Tiêu cực</span>';
+      return '<span class="sent-tag neutral">Trung tính</span>';
+    };
+
+    const newsHtml = (n.articles || []).map(a => `
+      <div class="ai-news-item">
+        <a href="${a.link || '#'}" target="_blank" rel="noopener noreferrer">${a.title}</a>
+        <div class="ai-news-meta">
+          <span>${a.source} · ${a.ageHours < 1 ? 'Vừa đăng' : `${a.ageHours}h trước`}</span>
+          ${sentBadge(a.sentiment)}
+        </div>
+      </div>
+    `).join('');
+
+    const signalsHtml = (c.signals || []).map(s => `<li>${s}</li>`).join('');
+
+    aiBody.innerHTML = `
+      <div class="ai-verdict-box ${dir}">
+        <div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:var(--font-mono);">
+            DỰ BÁO NGÀY MAI (${f.targetDate}) · ${data.subjectName}
+          </div>
+          <div class="ai-dir-label ${dir}">${f.directionLabel} (${sign}${f.expectedChangePct}%)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:11.5px;">
+            <span style="background:#fff;border:1px solid var(--border);padding:2px 8px;border-radius:999px;font-family:var(--font-mono);">
+              Độ tin cậy: <strong>${f.confidence}%</strong>
+            </span>
+            <span style="background:#fff;border:1px solid var(--border);padding:2px 8px;border-radius:999px;font-family:var(--font-mono);">
+              Điểm AI: <strong>${f.totalScore > 0 ? '+' : ''}${f.totalScore}/100</strong>
+            </span>
+          </div>
+        </div>
+        <div class="ai-target-numbers">
+          <div style="font-size:11px;color:var(--text-muted);">Giá ${isW ? 'giao ngay' : 'Bán ra'} dự kiến ngày mai</div>
+          <div class="ai-target-main">${fmtTargetMoney(f.predictedCenter, isW)}</div>
+          <div style="font-size:11.5px;font-family:var(--font-mono);color:var(--text-secondary);">
+            Biên độ: <strong>${fmtTargetMoney(f.targetLow, isW)}</strong> – <strong>${fmtTargetMoney(f.targetHigh, isW)}</strong> (${diffText})
+          </div>
+          ${!isW && f.predictedBuyCenter ? `
+            <div style="font-size:11px;font-family:var(--font-mono);color:var(--text-muted);">
+              Mua vào dự kiến: ${fmtTargetMoney(f.predictedBuyCenter, false)} (hiện tại ${fmtTargetMoney(f.currentBuy, false)})
+            </div>` : ''}
+        </div>
+      </div>
+
+      <div class="ai-narrative-box">
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.03em;">
+          Nhận định tổng hợp (${data.engine})
+        </div>
+        <div>${data.narrative}</div>
+      </div>
+
+      <div class="ai-cols">
+        <div class="ai-panel">
+          <div class="ai-panel-head">
+            <span>Đọc biểu đồ kỹ thuật (${c.candleCount} ngày)</span>
+            <span style="font-family:var(--font-mono);color:${c.score >= 0 ? '#059669' : '#dc2626'};">
+              ${c.score > 0 ? '+' : ''}${c.score}/100
+            </span>
+          </div>
+          <div class="ai-panel-body">
+            <div class="ai-metric-grid">
+              <div class="ai-metric-item">
+                <div class="ai-metric-lbl">RSI (14 phiên)</div>
+                <div class="ai-metric-val">${c.rsi14} · ${c.rsiStatus}</div>
+              </div>
+              <div class="ai-metric-item">
+                <div class="ai-metric-lbl">Động lượng MACD</div>
+                <div class="ai-metric-val">${c.macd.trend}</div>
+              </div>
+              <div class="ai-metric-item">
+                <div class="ai-metric-lbl">Hỗ trợ / Kháng cự</div>
+                <div class="ai-metric-val">${fmtTargetMoney(c.support, isW)} / ${fmtTargetMoney(c.resistance, isW)}</div>
+              </div>
+              <div class="ai-metric-item">
+                <div class="ai-metric-lbl">Biến động 1D / 3D / 7D</div>
+                <div class="ai-metric-val">${c.roc1d}% / ${c.roc3d}% / ${c.roc7d}%</div>
+              </div>
+              <div class="ai-metric-item">
+                <div class="ai-metric-lbl">SMA5 / SMA20</div>
+                <div class="ai-metric-val">${fmtTargetMoney(c.sma5, isW)} / ${fmtTargetMoney(c.sma20, isW)}</div>
+              </div>
+              <div class="ai-metric-item">
+                <div class="ai-metric-lbl">XAU/USD dẫn dắt (Corr ${w.correlation30d})</div>
+                <div class="ai-metric-val">$${w.currentWorld}/oz (${w.worldRoc3d >= 0 ? '+' : ''}${w.worldRoc3d}% 3D)</div>
+              </div>
+            </div>
+            <ul class="ai-signals-list">${signalsHtml}</ul>
+          </div>
+        </div>
+
+        <div class="ai-panel">
+          <div class="ai-panel-head">
+            <span>Tin tức báo chí (${n.uniqueCount} bài mới)</span>
+            <span style="font-family:var(--font-mono);color:${n.newsScore >= 0 ? '#059669' : '#dc2626'};">
+              ${n.newsScore > 0 ? '+' : ''}${n.newsScore}/100 · ${n.sentimentLabel}
+            </span>
+          </div>
+          <div class="ai-panel-body">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;font-family:var(--font-mono);">
+              <span class="sent-tag bullish">Tích cực: ${n.bullishCount}</span>
+              <span class="sent-tag bearish">Tiêu cực: ${n.bearishCount}</span>
+              <span class="sent-tag neutral">Trung tính: ${n.neutralCount}</span>
+            </div>
+            <div class="ai-news-list">${newsHtml || '<div style="color:var(--text-muted);">Chưa quét được bài báo mới.</div>'}</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:11px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <span>* Dự báo mang tính tham khảo dựa trên dữ liệu lịch sử &amp; tin tức trực tuyến.</span>
+        <span style="font-family:var(--font-mono);">Phân tích lúc: ${new Date(data.generatedAt).toLocaleTimeString('vi-VN')}</span>
+      </div>
+    `;
+  }
+
+  async function runAiPrediction(subject, forceRefresh = false) {
+    aiBody.innerHTML = `
+      <div style="text-align:center;padding:36px 16px;color:var(--text-secondary);">
+        <div style="font-weight:600;margin-bottom:6px;">AI đang phân tích dữ liệu thị trường vàng...</div>
+        <div style="font-size:11.5px;color:var(--text-muted);">Đang đọc nến kỹ thuật RSI / MACD / Bollinger + Quét tin tức báo chí mới nhất</div>
+      </div>
+    `;
+    try {
+      const resp = await fetch(`/api/predict?subject=${encodeURIComponent(subject)}&refresh=${forceRefresh ? '1' : '0'}`);
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || 'Lỗi phân tích dự báo');
+      renderPredictionModal(data);
+    } catch (err) {
+      aiBody.innerHTML = `<div style="padding:24px;color:#dc2626;text-align:center;">Không thể tạo dự báo: ${err.message}</div>`;
+    }
+  }
+
+  document.getElementById('aiPredictBtn').addEventListener('click', () => {
+    const subj = appState.chartSubject === 'all' ? 'sjc' : appState.chartSubject;
+    aiSubjectSelect.value = subj;
+    aiModal.classList.add('open');
+    aiModal.setAttribute('aria-hidden', 'false');
+    runAiPrediction(subj, false);
+  });
+
+  aiSubjectSelect.addEventListener('change', (e) => {
+    runAiPrediction(e.target.value, false);
+  });
+
+  document.getElementById('aiRefreshBtn').addEventListener('click', () => {
+    runAiPrediction(aiSubjectSelect.value, true);
+  });
+
+  document.getElementById('aiCloseBtn').addEventListener('click', () => {
+    aiModal.classList.remove('open');
+    aiModal.setAttribute('aria-hidden', 'true');
+  });
+
+  aiModal.addEventListener('click', (e) => {
+    if (e.target === aiModal) {
+      aiModal.classList.remove('open');
+      aiModal.setAttribute('aria-hidden', 'true');
+    }
+  });
+});
+</script>
+</body>
+</html>

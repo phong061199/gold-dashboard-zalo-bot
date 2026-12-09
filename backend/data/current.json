@@ -1,0 +1,623 @@
+{
+  "timestamp": 1796280304931,
+  "world": {
+    "price": 3666.54,
+    "updatedAt": 1796279403000
+  },
+  "sources": {
+    "sjc": {
+      "brand": "SJC",
+      "buy": 132000000,
+      "sell": 136000000,
+      "updatedAt": 1796280304926,
+      "typeLabel": "SJC 1L, 10L, 1KG",
+      "items": [
+        {
+          "name": "SJC 1L, 10L, 1KG",
+          "buy": 132000000,
+          "sell": 136000000,
+          "spread": 4000000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "SJC 5 chỉ",
+          "buy": 132000000,
+          "sell": 136020000,
+          "spread": 4020000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "SJC 0.5, 1, 2 chỉ",
+          "buy": 132000000,
+          "sell": 136030000,
+          "spread": 4030000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "Vàng nhẫn SJC 99,99% 1 chỉ, 2 chỉ, 5 chỉ",
+          "buy": 131800000,
+          "sell": 135800000,
+          "spread": 4000000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2
+        },
+        {
+          "name": "Vàng nhẫn SJC 99,99% 0.5 chỉ, 0.3 chỉ",
+          "buy": 131800000,
+          "sell": 135900000,
+          "spread": 4100000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2
+        },
+        {
+          "name": "Nữ trang 99,99%",
+          "buy": 130800000,
+          "sell": 134800000,
+          "spread": 4000000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2
+        },
+        {
+          "name": "Nữ trang 99%",
+          "buy": 126465000,
+          "sell": 133465000,
+          "spread": 7000000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2
+        },
+        {
+          "name": "Nữ trang 75%",
+          "buy": 91460000,
+          "sell": 101260000,
+          "spread": 9800000,
+          "category": "18k_22k",
+          "categoryName": "Vàng Tây 18K (750) & 22K (916)",
+          "categoryShortName": "Vàng 18K & 22K",
+          "categoryIcon": "✨",
+          "order": 3
+        },
+        {
+          "name": "Nữ trang 68%",
+          "buy": 82023000,
+          "sell": 91823000,
+          "spread": 9800000,
+          "category": "18k_22k",
+          "categoryName": "Vàng Tây 18K (750) & 22K (916)",
+          "categoryShortName": "Vàng 18K & 22K",
+          "categoryIcon": "✨",
+          "order": 3
+        },
+        {
+          "name": "Nữ trang 61%",
+          "buy": 72586000,
+          "sell": 82386000,
+          "spread": 9800000,
+          "category": "14k_610",
+          "categoryName": "Vàng Tây 14K (585) & Vàng 610",
+          "categoryShortName": "Vàng 14K & 610",
+          "categoryIcon": "🔸",
+          "order": 4
+        },
+        {
+          "name": "Nữ trang 58,3%",
+          "buy": 68946000,
+          "sell": 78746000,
+          "spread": 9800000,
+          "category": "14k_610",
+          "categoryName": "Vàng Tây 14K (585) & Vàng 610",
+          "categoryShortName": "Vàng 14K & 610",
+          "categoryIcon": "🔸",
+          "order": 4
+        },
+        {
+          "name": "Nữ trang 41.7%",
+          "buy": 46567000,
+          "sell": 56367000,
+          "spread": 9800000,
+          "category": "10k_khac",
+          "categoryName": "Vàng Tây 10K (416) & Vàng Trắng",
+          "categoryShortName": "Vàng 10K & Khác",
+          "categoryIcon": "⚪",
+          "order": 5
+        }
+      ]
+    },
+    "pnj": {
+      "brand": "PNJ",
+      "buy": 127000000,
+      "sell": 132000000,
+      "updatedAt": 1796280304887,
+      "typeLabel": "PNJ HCM",
+      "items": [
+        {
+          "name": "PNJ HCM",
+          "buy": 127000000,
+          "sell": 132000000,
+          "spread": 5000000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "SJC HCM",
+          "buy": 132000000,
+          "sell": 136000000,
+          "spread": 4000000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "Nhẫn Trơn PNJ 999.9",
+          "buy": 127000000,
+          "sell": 132000000,
+          "spread": 5000000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "Vàng Kim Bảo 999.9",
+          "buy": 127000000,
+          "sell": 132000000,
+          "spread": 5000000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "Vàng Phúc Lộc Tài 999.9",
+          "buy": 127000000,
+          "sell": 132000000,
+          "spread": 5000000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "Vàng nữ trang 999.9",
+          "buy": 126000000,
+          "sell": 131000000,
+          "spread": 5000000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2
+        },
+        {
+          "name": "Vàng nữ trang 999",
+          "buy": 125870000,
+          "sell": 130870000,
+          "spread": 5000000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2
+        },
+        {
+          "name": "Vàng nữ trang 9920",
+          "buy": 123750000,
+          "sell": 129950000,
+          "spread": 6200000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2
+        },
+        {
+          "name": "Vàng nữ trang 99",
+          "buy": 123490000,
+          "sell": 129690000,
+          "spread": 6200000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2
+        },
+        {
+          "name": "Vàng 916 (22K)",
+          "buy": 113800000,
+          "sell": 120000000,
+          "spread": 6200000,
+          "category": "18k_22k",
+          "categoryName": "Vàng Tây 18K (750) & 22K (916)",
+          "categoryShortName": "Vàng 18K & 22K",
+          "categoryIcon": "✨",
+          "order": 3
+        },
+        {
+          "name": "Vàng 750 (18K)",
+          "buy": 92050000,
+          "sell": 98250000,
+          "spread": 6200000,
+          "category": "18k_22k",
+          "categoryName": "Vàng Tây 18K (750) & 22K (916)",
+          "categoryShortName": "Vàng 18K & 22K",
+          "categoryIcon": "✨",
+          "order": 3
+        },
+        {
+          "name": "Vàng 680 (16.3K)",
+          "buy": 82880000,
+          "sell": 89080000,
+          "spread": 6200000,
+          "category": "18k_22k",
+          "categoryName": "Vàng Tây 18K (750) & 22K (916)",
+          "categoryShortName": "Vàng 18K & 22K",
+          "categoryIcon": "✨",
+          "order": 3
+        },
+        {
+          "name": "Vàng 650 (15.6K)",
+          "buy": 78950000,
+          "sell": 85150000,
+          "spread": 6200000,
+          "category": "14k_610",
+          "categoryName": "Vàng Tây 14K (585) & Vàng 610",
+          "categoryShortName": "Vàng 14K & 610",
+          "categoryIcon": "🔸",
+          "order": 4
+        },
+        {
+          "name": "Vàng 610 (14.6K)",
+          "buy": 73710000,
+          "sell": 79910000,
+          "spread": 6200000,
+          "category": "14k_610",
+          "categoryName": "Vàng Tây 14K (585) & Vàng 610",
+          "categoryShortName": "Vàng 14K & 610",
+          "categoryIcon": "🔸",
+          "order": 4
+        },
+        {
+          "name": "Vàng 585 (14K)",
+          "buy": 70440000,
+          "sell": 76640000,
+          "spread": 6200000,
+          "category": "14k_610",
+          "categoryName": "Vàng Tây 14K (585) & Vàng 610",
+          "categoryShortName": "Vàng 14K & 610",
+          "categoryIcon": "🔸",
+          "order": 4
+        },
+        {
+          "name": "Vàng 416 (10K)",
+          "buy": 48300000,
+          "sell": 54500000,
+          "spread": 6200000,
+          "category": "10k_khac",
+          "categoryName": "Vàng Tây 10K (416) & Vàng Trắng",
+          "categoryShortName": "Vàng 10K & Khác",
+          "categoryIcon": "⚪",
+          "order": 5
+        },
+        {
+          "name": "Vàng 375 (9K)",
+          "buy": 42930000,
+          "sell": 49130000,
+          "spread": 6200000,
+          "category": "10k_khac",
+          "categoryName": "Vàng Tây 10K (416) & Vàng Trắng",
+          "categoryShortName": "Vàng 10K & Khác",
+          "categoryIcon": "⚪",
+          "order": 5
+        },
+        {
+          "name": "Vàng 333 (8K)",
+          "buy": 37420000,
+          "sell": 43620000,
+          "spread": 6200000,
+          "category": "10k_khac",
+          "categoryName": "Vàng Tây 10K (416) & Vàng Trắng",
+          "categoryShortName": "Vàng 10K & Khác",
+          "categoryIcon": "⚪",
+          "order": 5
+        }
+      ]
+    },
+    "mihong": {
+      "brand": "Mi Hồng",
+      "buy": 134200000,
+      "sell": 135700000,
+      "updatedAt": 1796280301263,
+      "typeLabel": "Nhẫn tròn trơn 999 (24K)",
+      "items": [
+        {
+          "name": "Vàng miếng SJC",
+          "code": "SJC",
+          "buy": 134200000,
+          "sell": 135700000,
+          "spread": 1500000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1,
+          "originalDate": "03/12/2026 11:49"
+        },
+        {
+          "name": "Nhẫn tròn trơn 999 (24K)",
+          "code": "999",
+          "buy": 134200000,
+          "sell": 135700000,
+          "spread": 1500000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1,
+          "originalDate": "03/12/2026 11:49"
+        },
+        {
+          "name": "Vàng 985 (Nữ trang 24K)",
+          "code": "985",
+          "buy": 116000000,
+          "sell": 118000000,
+          "spread": 2000000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2,
+          "originalDate": "03/12/2026 11:49"
+        },
+        {
+          "name": "Vàng 980 (Nữ trang)",
+          "code": "980",
+          "buy": 115000000,
+          "sell": 117000000,
+          "spread": 2000000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2,
+          "originalDate": "03/12/2026 11:49"
+        },
+        {
+          "name": "Vàng 950",
+          "code": "950",
+          "buy": 111900000,
+          "sell": 0,
+          "spread": 0,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2,
+          "originalDate": "03/12/2026 11:49"
+        },
+        {
+          "name": "Vàng Tây 18K (750)",
+          "code": "750",
+          "buy": 87500000,
+          "sell": 90500000,
+          "spread": 3000000,
+          "category": "18k_22k",
+          "categoryName": "Vàng Tây 18K (750) & 22K (916)",
+          "categoryShortName": "Vàng 18K & 22K",
+          "categoryIcon": "✨",
+          "order": 3,
+          "originalDate": "03/12/2026 11:49"
+        },
+        {
+          "name": "Vàng Tây 680 (16.3K)",
+          "code": "680",
+          "buy": 76000000,
+          "sell": 79000000,
+          "spread": 3000000,
+          "category": "18k_22k",
+          "categoryName": "Vàng Tây 18K (750) & 22K (916)",
+          "categoryShortName": "Vàng 18K & 22K",
+          "categoryIcon": "✨",
+          "order": 3,
+          "originalDate": "03/12/2026 11:49"
+        },
+        {
+          "name": "Vàng Tây 14K (610)",
+          "code": "610",
+          "buy": 73000000,
+          "sell": 76000000,
+          "spread": 3000000,
+          "category": "14k_610",
+          "categoryName": "Vàng Tây 14K (585) & Vàng 610",
+          "categoryShortName": "Vàng 14K & 610",
+          "categoryIcon": "🔸",
+          "order": 4,
+          "originalDate": "03/12/2026 11:49"
+        },
+        {
+          "name": "Vàng Tây 580 (14K)",
+          "code": "580",
+          "buy": 67000000,
+          "sell": 70000000,
+          "spread": 3000000,
+          "category": "14k_610",
+          "categoryName": "Vàng Tây 14K (585) & Vàng 610",
+          "categoryShortName": "Vàng 14K & 610",
+          "categoryIcon": "🔸",
+          "order": 4,
+          "originalDate": "03/12/2026 11:49"
+        },
+        {
+          "name": "Vàng Tây 10K (410)",
+          "code": "410",
+          "buy": 41500000,
+          "sell": 44500000,
+          "spread": 3000000,
+          "category": "10k_khac",
+          "categoryName": "Vàng Tây 10K (416) & Vàng Trắng",
+          "categoryShortName": "Vàng 10K & Khác",
+          "categoryIcon": "⚪",
+          "order": 5,
+          "originalDate": "03/12/2026 11:49"
+        }
+      ]
+    },
+    "ngocdu": {
+      "brand": "Ngọc Của Nhà Bè",
+      "buy": 118100000,
+      "sell": 121400000,
+      "updatedAt": 1796280302229,
+      "typeLabel": "Nhẫn Trơn 9999",
+      "items": [
+        {
+          "name": "Nhẫn Trơn 9999",
+          "buy": 118100000,
+          "sell": 121400000,
+          "spread": 3300000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "Vàng Y 980",
+          "buy": 114900000,
+          "sell": 119200000,
+          "spread": 4300000,
+          "category": "24k_nu_trang",
+          "categoryName": "Nữ trang 24K & Vàng 980 - 99%",
+          "categoryShortName": "Nữ trang 24K & 980-99%",
+          "categoryIcon": "💍",
+          "order": 2
+        },
+        {
+          "name": "Vàng Tây 18K (QP 610)",
+          "buy": 71500000,
+          "sell": 75800000,
+          "spread": 4300000,
+          "category": "18k_22k",
+          "categoryName": "Vàng Tây 18K (750) & 22K (916)",
+          "categoryShortName": "Vàng 18K & 22K",
+          "categoryIcon": "✨",
+          "order": 3
+        },
+        {
+          "name": "Vàng Trắng 10K",
+          "buy": 46650000,
+          "sell": 50750000,
+          "spread": 4100000,
+          "category": "10k_khac",
+          "categoryName": "Vàng Tây 10K (416) & Vàng Trắng",
+          "categoryShortName": "Vàng 10K & Khác",
+          "categoryIcon": "⚪",
+          "order": 5
+        }
+      ]
+    },
+    "doji": {
+      "brand": "DOJI",
+      "buy": 131000000,
+      "sell": 135500000,
+      "updatedAt": 1796279403000,
+      "typeLabel": "Vàng miếng DOJI TP.HCM",
+      "items": [
+        {
+          "name": "Vàng miếng DOJI Hà Nội",
+          "buy": 131000000,
+          "sell": 135500000,
+          "spread": 4500000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "Vàng miếng DOJI TP.HCM",
+          "buy": 131000000,
+          "sell": 135500000,
+          "spread": 4500000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "Nhẫn tròn ép vỉ Hưng Thịnh Vượng 999.9",
+          "buy": 129500000,
+          "sell": 134500000,
+          "spread": 5000000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 2
+        }
+      ]
+    },
+    "btmc": {
+      "brand": "Bảo Tín Minh Châu",
+      "buy": 129500000,
+      "sell": 134500000,
+      "updatedAt": 1796279403000,
+      "typeLabel": "Nhẫn tròn trơn Vàng Rồng Thăng Long 999.9",
+      "items": [
+        {
+          "name": "Vàng miếng SJC Bảo Tín Minh Châu",
+          "buy": 129500000,
+          "sell": 136000000,
+          "spread": 6500000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 1
+        },
+        {
+          "name": "Nhẫn tròn trơn Vàng Rồng Thăng Long 999.9",
+          "buy": 129500000,
+          "sell": 134500000,
+          "spread": 5000000,
+          "category": "24k_mieng_nhan",
+          "categoryName": "Vàng miếng & Nhẫn 24K (999.9)",
+          "categoryShortName": "Vàng miếng & Nhẫn 24K",
+          "categoryIcon": "🏆",
+          "order": 2
+        }
+      ]
+    }
+  },
+  "errors": []
+}
